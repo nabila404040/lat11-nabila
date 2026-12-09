@@ -9,14 +9,18 @@ const products: Product[] = [
 	{ id: 2, name: "Mouse", price: 75000 },
 ];
 
-Bun.serve({
-	hostname: "0.0.0.0",
-	port: 3000,
-	fetch(request) {
-		const url = new URL(request.url);
-		if (url.pathname === "/products") {
-			return Response.json(products);
-		}
-		return new Response("Mini Product Service");
-	},
-});
+export function handleRequest(request: Request): Response {
+	const url = new URL(request.url);
+	if (url.pathname === "/products") {
+		return Response.json(products);
+	}
+	return new Response("Mini Product Service");
+}
+
+if (import.meta.main) {
+	Bun.serve({
+		hostname: "0.0.0.0",
+		port: 3000,
+		fetch: handleRequest,
+	});
+}
