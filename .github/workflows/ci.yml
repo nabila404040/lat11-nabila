@@ -7,11 +7,14 @@ jobs:
     steps:
       - name: Ambil kode project
         uses: actions/checkout@v4
+
       - name: Siapkan Bun
         uses: oven-sh/setup-bun@v2
+
       - name: Pasang dependency
-        run: bun ci
-  - name: Periksa TypeScript
+        run: bun install --frozen-lockfile
+
+      - name: Periksa TypeScript
         run: bun run typecheck
 
       - name: Jalankan pengujian
